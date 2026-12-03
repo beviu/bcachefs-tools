@@ -30,7 +30,7 @@ pub struct ModuleRef(());
 
 impl ModuleRef {
     pub fn get() -> Self {
-        #[cfg(kernel)]
+        #[cfg(all(kernel, MODULE))]
         unsafe { crate::c::__module_get(&raw mut kernel::bindings::__this_module) };
         ModuleRef(())
     }
@@ -38,7 +38,7 @@ impl ModuleRef {
 
 impl Drop for ModuleRef {
     fn drop(&mut self) {
-        #[cfg(kernel)]
+        #[cfg(all(kernel, MODULE))]
         unsafe { crate::c::module_put(&raw mut kernel::bindings::__this_module) };
     }
 }
